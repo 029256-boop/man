@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Truck Designer 2026</title>
+    <style>
+        body { font-family: 'Arial Black', sans-serif; background: #222; color: #fff; text-align: center; }
+        .designer-container { margin-top: 50px; }
+        
+        /* The Truck Display Area */
+        #monster-truck-display {
+            width: 400px;
+            height: 250px;
+            margin: 20px auto;
+            border: 5px solid #ffaa00;
+            border-radius: 15px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #333;
+            transition: transform 0.3s ease;
+        }
+
+        /* Monster Truck Bodies (using placeholder colors/icons) */
+        .body-truck { background-color: #d00 !important; border-radius: 10px 50px 10px 10px; }
+        .body-suv { background-color: #00d !important; border-radius: 50px 50px 10px 10px; }
+
+        /* Giant Monster Tires */
+        .wheels { display: flex; justify-content: space-around; width: 400px; margin: -20px auto 0; }
+        .tire { width: 80px; height: 80px; background: #000; border: 8px dashed #444; border-radius: 50%; }
+
+        /* Designer Buttons */
+        .controls { margin-top: 30px; }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            margin: 10px;
+            transition: 0.2s;
+        }
+        .btn-truck { background: #d00; color: white; }
+        .btn-suv { background: #00d; color: white; }
+        button:hover { transform: scale(1.1); filter: brightness(1.2); }
+    </style>
+</head>
+<body>
+
+    <h1>MTX DESIGNER <small>v2026</small></h1>
+    
+    <div class="designer-container">
+        <!-- Visual Truck Representation -->
+        <div id="monster-truck-display" class="body-truck">
+            <h2 id="body-label" style="padding-top: 80px;">TRUCK BODY</h2>
+        </div>
+        
+        <!-- Constant Monster Tires -->
+        <div class="wheels">
+            <div class="tire"></div>
+            <div class="tire"></div>
+        </div>
+
+        <!-- Selection Controls -->
+        <div class="controls">
+            <button class="btn-truck" onclick="changeBody('truck')">Select Truck</button>
+            <button class="btn-suv" onclick="changeBody('suv')">Select SUV</button>
+        </div>
+    </div>
+
+    <script>
+        function changeBody(type) {
+            const display = document.getElementById('monster-truck-display');
+            const label = document.getElementById('body-label');
+
+            if (type === 'truck') {
+                display.className = 'body-truck';
+                label.innerText = 'TRUCK BODY';
+                display.style.transform = 'rotate(-2deg)'; // Slight aggressive lean
+            } else {
+                display.className = 'body-suv';
+                label.innerText = 'SUV BODY';
+                display.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+
+</body>
+</html>
